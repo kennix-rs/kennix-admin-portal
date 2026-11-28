@@ -34,7 +34,7 @@ export function LoginPage() {
   return <main className="min-h-screen bg-[#eef3f6] lg:grid lg:grid-cols-[1.05fr_.95fr]">
     <section className="relative hidden overflow-hidden bg-[#10243e] p-12 text-white lg:flex lg:flex-col lg:justify-between">
       <div className="absolute -right-36 top-20 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl"/><div className="absolute -bottom-20 left-20 h-72 w-72 rounded-full bg-violet-400/10 blur-3xl"/>
-      <div className="relative flex items-center gap-3"><div className="brand-mark h-11 w-11">K</div><div><strong className="block tracking-[.2em]">KENNIX</strong><span className="text-xs text-slate-400">Super Admin</span></div></div>
+      <div className="relative flex items-center gap-3"><div className="brand-mark brand-mark-lg"><img src="/kennix-mark.png" alt=""/></div><div><strong className="block tracking-[.2em]">KENNIX</strong><span className="text-xs text-slate-400">Super Admin</span></div></div>
       <div className="relative max-w-xl">
         <p className="text-xs font-bold uppercase tracking-[.18em] text-teal-300">Control centre</p>
         <h1 className="mt-5 text-5xl font-semibold leading-[1.08] tracking-tight">Every team, every account,<br/><span className="text-teal-300">one view.</span></h1>
@@ -49,7 +49,7 @@ export function LoginPage() {
     </section>
     <section className="flex min-h-screen items-center justify-center p-5 sm:p-10">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex items-center gap-3 lg:hidden"><div className="brand-mark">K</div><div><strong className="block tracking-[.18em] text-[#10243e]">KENNIX</strong><span className="text-xs text-slate-500">Super Admin</span></div></div>
+        <div className="mb-8 flex items-center gap-3 lg:hidden"><img src="/kennix-logo.png" alt="KENNIX Real Estate" className="h-12 w-auto"/><span className="border-l border-slate-300 pl-3 text-sm font-semibold text-slate-600">Super Admin</span></div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_60px_rgba(15,36,62,.09)] sm:p-8">
           <div className="mb-7"><div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-700"><KeyRound size={22}/></div><h2 className="text-2xl font-bold tracking-tight text-slate-950">Super admin sign-in</h2><p className="mt-2 text-sm text-slate-600">Only the KENNIX super admin can use this portal.</p></div>
           <form onSubmit={handleSubmit(submit)} className="space-y-4" noValidate>
