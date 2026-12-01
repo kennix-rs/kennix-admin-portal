@@ -121,7 +121,7 @@ export const DEPARTMENTS: { code: DepartmentCode; label: string }[] = [
   { code: 'land_sourcing', label: 'Land Sourcing' },
   { code: 'sales', label: 'Sales' },
   { code: 'architecture', label: 'Architecture' },
-  { code: 'projects', label: 'Projects' },
+  { code: 'projects', label: 'Project Management' },
   { code: 'management', label: 'Management' },
 ]
 
