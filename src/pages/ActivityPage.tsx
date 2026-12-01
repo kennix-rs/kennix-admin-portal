@@ -8,7 +8,8 @@ import { adminApi } from '../services/api'
 
 const FILTERS = [
   { value: '', label: 'Everything' }, { value: 'telesales', label: 'Telesales' }, { value: 'land_sourcing', label: 'Land Sourcing' },
-  { value: 'sales', label: 'Sales' }, { value: 'architecture', label: 'Architecture' }, { value: 'accounts', label: 'Account changes' },
+  { value: 'sales', label: 'Sales' }, { value: 'architecture', label: 'Architecture' },
+  { value: 'projects', label: 'Project Management' }, { value: 'customer_support', label: 'Customer Support' }, { value: 'accounts', label: 'Account changes' },
 ]
 
 export function ActivityPage() {
