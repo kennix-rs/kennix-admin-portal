@@ -17,13 +17,14 @@ describe('Super admin portal', () => {
     fakeApi({}, { signedIn: false })
     renderAt('/accounts')
     expect(await screen.findByRole('heading', { name: 'Super admin sign-in' })).toBeInTheDocument()
-    expect(screen.getByText(/Preview super admin: Vivaan Mehra/)).toBeInTheDocument()
+    expect(screen.getByText('Preview super admin')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Vivaan Mehra/ })).toBeInTheDocument()
   })
 
   it('signs in and shows the company overview from the API', async () => {
     fakeApi({ 'GET /admin/stats/overview/': () => ({ body: overview }) }, { signedIn: false })
     renderAt('/login')
-    fireEvent.click(await screen.findByText(/Preview super admin/))
+    fireEvent.click(await screen.findByRole('button', { name: /Vivaan Mehra/ }))
     fireEvent.click(screen.getByRole('button', { name: /Sign in/ }))
     expect(await screen.findByRole('heading', { name: 'Company overview' })).toBeInTheDocument()
     expect(await screen.findByText('5 of 12')).toBeInTheDocument() // signed in this week
