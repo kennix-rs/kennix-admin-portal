@@ -8,6 +8,9 @@ import { LandSourcingPage } from './pages/LandSourcingPage'
 import { LoginPage } from './pages/LoginPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { SalesPage } from './pages/SalesPage'
+import { ArchitecturePage } from './pages/ArchitecturePage'
+import { CustomerSupportPage } from './pages/CustomerSupportPage'
+import { ProjectManagementPage } from './pages/ProjectManagementPage'
 import { TelesalesPage } from './pages/TelesalesPage'
 
 function Protected() {
@@ -26,6 +29,9 @@ export default function App() {
       <Route path="/telesales" element={<TelesalesPage/>}/>
       <Route path="/land-sourcing" element={<LandSourcingPage/>}/>
       <Route path="/sales" element={<SalesPage/>}/>
+      <Route path="/architecture" element={<ArchitecturePage/>}/>
+      <Route path="/project-management" element={<ProjectManagementPage/>}/>
+      <Route path="/customer-support" element={<CustomerSupportPage/>}/>
       <Route path="/accounts" element={<AccountsPage/>}/>
       <Route path="/accounts/:id" element={<AccountDetailPage/>}/>
       <Route path="/activity" element={<ActivityPage/>}/>

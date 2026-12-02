@@ -1,5 +1,5 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import { Activity, Briefcase, ChevronDown, Gauge, Headset, LogOut, Map, Menu, ShieldCheck, Users, X } from 'lucide-react'
+import { Activity, Briefcase, ChevronDown, Compass, Gauge, HardHat, Headset, LifeBuoy, LogOut, Map, Menu, ShieldCheck, Users, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { Avatar, Badge, Button } from '../components/ui'
@@ -12,6 +12,9 @@ const NAV = [
     { to: '/telesales', label: 'Telesales', icon: Headset },
     { to: '/land-sourcing', label: 'Land Sourcing', icon: Map },
     { to: '/sales', label: 'Sales', icon: Briefcase },
+    { to: '/architecture', label: 'Architecture', icon: Compass },
+    { to: '/project-management', label: 'Project Management', icon: HardHat },
+    { to: '/customer-support', label: 'Customer Support', icon: LifeBuoy },
   ] },
   { section: 'Administration', items: [
     { to: '/accounts', label: 'Accounts', icon: Users },

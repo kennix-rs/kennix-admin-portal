@@ -138,3 +138,44 @@ export const ROLES: { code: RoleCode; label: string }[] = [
 export function rolesFor(department: DepartmentCode) {
   return department === 'management' ? ROLES.filter(role => role.code === 'manager' || role.code === 'admin') : ROLES.filter(role => role.code !== 'admin')
 }
+
+export interface LabelCount { label: string; count: number }
+
+export interface ArchitectureStats {
+  estimates: { total: number; byStage: LabelCount[] }
+  projects: { total: number; active: number; byGroup: LabelCount[]; byPhase: LabelCount[] }
+  waitingSignOff: { journeyId: string; customer: string; architect: string; checkpoint: string; requestedAt: string }[]
+  stopped: { journeyId: string; customer: string; architect: string; reason: string }[]
+  quotationOutside: { journeyId: string; customer: string; architect: string; percent: number }[]
+  initialPayment: { due: number; received: number }
+  weekly: { weekStart: string; estimates: number; projects: number }[]
+  team: (TeamMember & { estimatesOpen: number; projectsActive: number; handedOver: number; waitingSignOff: number })[]
+}
+
+export interface ProjectManagementStats {
+  total: number
+  incoming: number
+  byGroup: LabelCount[]
+  byConstructionStage: LabelCount[]
+  byStatus: LabelCount[]
+  money: { contractValue: number; received: number; pending: number; balance: number }
+  quality: { openNcrs: number; openSnags: number; openEscalations: number; pendingChanges: number; openServiceRequests: number }
+  attention: { journeyId: string; customer: string; projectManager: string; status: string; reasons: string[] }[]
+  team: (TeamMember & { projects: number; inConstruction: number; openNcrs: number; openSnags: number })[]
+}
+
+export interface CustomerSupportStats {
+  customers: number
+  welcomeCallsDue: number
+  tickets: { total: number; open: number; breached: number; approaching: number; reopened: number }
+  byStatus: LabelCount[]
+  byPriority: LabelCount[]
+  byDepartment: LabelCount[]
+  bySource: LabelCount[]
+  escalations: { number: string; customer: string; subject: string; level: number; status: string; owner: string }[]
+  satisfaction: { responses: number; average: number | null; labels: string[]; byRating: number[] }
+  averageDaysToResolve: number | null
+  followUps: { open: number; overdue: number }
+  weeklyOpened: { weekStart: string; count: number }[]
+  team: (TeamMember & { customers: number; openTickets: number; breached: number; overdueFollowUps: number })[]
+}

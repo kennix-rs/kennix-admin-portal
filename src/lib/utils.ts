@@ -29,3 +29,11 @@ export function relative(value?: string | null, now = Date.now()) {
 }
 
 export const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
+
+/** Indian rupees in lakh and crore: ₹1.29 Cr, ₹25.8 L, ₹9,500. */
+export function formatINR(amount: number) {
+  const trim = (value: number) => String(Number(value.toFixed(2)))
+  if (amount >= 1e7) return `₹${trim(amount / 1e7)} Cr`
+  if (amount >= 1e5) return `₹${trim(amount / 1e5)} L`
+  return `₹${new Intl.NumberFormat('en-IN').format(amount)}`
+}

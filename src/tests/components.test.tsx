@@ -92,3 +92,51 @@ describe('Super admin portal', () => {
     expect(calls.find(call => call.method === 'PUT')!.body).toMatchObject({ department: 'telesales', role: 'team_lead', title: '', managerId: 'm-kavya' })
   })
 })
+
+describe('Department dashboards', () => {
+  const member = { userId: 'u-x', initials: 'XX', email: 'x@kennix.in', isActive: true, title: 'Executive', teamName: 'Team', manager: null, lastLogin: null }
+
+  it('shows the Architecture dashboard with sign-offs waiting and the ±20% list', async () => {
+    fakeApi({ 'GET /admin/stats/architecture/': () => ({ body: {
+      estimates: { total: 5, byStage: [{ label: 'Client requirement', count: 2 }, { label: 'Under negotiation', count: 2 }, { label: 'Deal closed', count: 1 }] },
+      projects: { total: 11, active: 10, byGroup: [{ label: 'Design', count: 2 }], byPhase: [{ label: 'Stage 5', count: 1 }] },
+      waitingSignOff: [{ journeyId: 'KX-2026-000173', customer: 'Kavita Joshi', architect: 'Nikhil Bose', checkpoint: 'Checkpoint 1 · Architectural plan approval & freeze', requestedAt: '2026-11-14T10:30:00Z' }],
+      stopped: [], quotationOutside: [{ journeyId: 'KX-2026-000158', customer: 'Rohit Bhalla', architect: 'Shreya Kulkarni', percent: 23.9 }],
+      initialPayment: { due: 18740000, received: 11810000 }, weekly: [{ weekStart: '2026-11-16', estimates: 1, projects: 0 }],
+      team: [{ ...member, name: 'Nikhil Bose', role: { code: 'executive', label: 'Executive' }, estimatesOpen: 4, projectsActive: 5, handedOver: 0, waitingSignOff: 1 }],
+    } }) })
+    renderAt('/architecture')
+    expect(await screen.findByRole('heading', { name: 'Architecture' })).toBeInTheDocument()
+    expect(await screen.findByText('Kavita Joshi')).toBeInTheDocument()
+    expect(screen.getByText('+23.9% vs rough quotation')).toBeInTheDocument()
+    expect(screen.getByText('₹1.18 Cr of ₹1.87 Cr received')).toBeInTheDocument()
+  })
+
+  it('shows the Project Management dashboard with projects needing attention', async () => {
+    fakeApi({ 'GET /admin/stats/project-management/': () => ({ body: {
+      total: 18, incoming: 1, byGroup: [{ label: 'Construction', count: 5 }], byConstructionStage: [{ label: 'Foundation', count: 1 }], byStatus: [{ label: 'Foundation In Progress', count: 1 }],
+      money: { contractValue: 393750000, received: 256479000, pending: 2520000, balance: 137271000 },
+      quality: { openNcrs: 1, openSnags: 4, openEscalations: 1, pendingChanges: 1, openServiceRequests: 1 },
+      attention: [{ journeyId: 'KX-2025-000421', customer: 'Vivek Thakur', projectManager: 'Sahil Grover', status: 'Quality Rectification Pending', reasons: ['Open NCR NCR-001'] }],
+      team: [],
+    } }) })
+    renderAt('/project-management')
+    expect(await screen.findByText('Vivek Thakur')).toBeInTheDocument()
+    expect(screen.getByText('Open NCR NCR-001')).toBeInTheDocument()
+    expect(screen.getByText('1 more arriving from Architecture')).toBeInTheDocument()
+  })
+
+  it('shows the Customer Support dashboard with escalations and satisfaction', async () => {
+    fakeApi({ 'GET /admin/stats/customer-support/': () => ({ body: {
+      customers: 28, welcomeCallsDue: 1, tickets: { total: 15, open: 12, breached: 1, approaching: 1, reopened: 1 },
+      byStatus: [{ label: 'New', count: 1 }], byPriority: [{ label: 'High', count: 3 }], byDepartment: [{ label: 'Architecture', count: 3 }], bySource: [{ label: 'Portal', count: 2 }],
+      escalations: [{ number: 'KEN-TKT-1042', customer: 'Neelam Arya', subject: 'Delay in construction', level: 2, status: 'In Progress', owner: 'Kabir Anand' }],
+      satisfaction: { responses: 4, average: 4, labels: ['Very dissatisfied', 'Dissatisfied', 'Neutral', 'Satisfied', 'Very satisfied'], byRating: [0, 1, 0, 1, 2] },
+      averageDaysToResolve: 2.7, followUps: { open: 7, overdue: 3 }, weeklyOpened: [{ weekStart: '2026-11-16', count: 3 }], team: [],
+    } }) })
+    renderAt('/customer-support')
+    expect(await screen.findByText('KEN-TKT-1042 · Neelam Arya')).toBeInTheDocument()
+    expect(screen.getByText('Level 2')).toBeInTheDocument()
+    expect(screen.getByText('4 / 5')).toBeInTheDocument()
+  })
+})
