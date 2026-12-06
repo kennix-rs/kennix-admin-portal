@@ -9,7 +9,10 @@ import type {
 
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000/api/v1'
 const TOKEN_KEY = 'kennix.admin.tokens.v1'
-export const PREVIEW_ADMIN = import.meta.env.VITE_PREVIEW_LOGINS === 'false' ? null : { email: 'vivaan.mehra@kennix.in', password: 'Preview@123' }
+/** The demo super admin's sign-in, offered on the login page only in local dev (`npm run dev`).
+ *  A deployed build never shows it (nor contains the password) unless VITE_PREVIEW_LOGINS=true. */
+const SHOW_PREVIEW_ADMIN = import.meta.env.VITE_PREVIEW_LOGINS ? import.meta.env.VITE_PREVIEW_LOGINS === 'true' : import.meta.env.DEV
+export const PREVIEW_ADMIN = SHOW_PREVIEW_ADMIN ? { email: 'vivaan.mehra@kennix.in', password: 'Preview@123' } : null
 
 interface Tokens { access: string; refresh: string }
 
