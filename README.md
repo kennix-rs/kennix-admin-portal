@@ -30,12 +30,12 @@ npm install
 npm run dev -- --port 5178
 ```
 
-It talks to `http://localhost:8000/api/v1` by default (run the backend with `seed_demo`). Preview super admin: `vivaan.mehra@kennix.in` / `Preview@123` (staging and local only).
+It talks to `http://localhost:8000/api/v1` by default (run the backend with `seed_demo`). Locally, `seed_demo` creates the preview super admin `vivaan.mehra@kennix.in` / `Preview@123`, offered on the sign-in page in `npm run dev` only.
 
 | Variable | Use |
 |---|---|
 | `VITE_API_URL` | The API, e.g. `https://3-106-109-132.sslip.io/api/v1` for AWS staging |
-| `VITE_PREVIEW_LOGINS` | `false` hides the preview super admin button |
+| `VITE_PREVIEW_LOGINS` | The preview super admin button shows in local dev only; `true` shows it in a build, `false` hides it in dev |
 
 The site's origin must be in the backend's `CORS_ALLOWED_ORIGINS`.
 
