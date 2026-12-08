@@ -179,3 +179,44 @@ export interface CustomerSupportStats {
   weeklyOpened: { weekStart: string; count: number }[]
   team: (TeamMember & { customers: number; openTickets: number; breached: number; overdueFollowUps: number })[]
 }
+
+/** A discount request (CRM corrections 2, item 16), as kept on the Sales lead. */
+export interface Discount {
+  id: string
+  kind: 'package' | 'commission'
+  type: 'percent' | 'amount'
+  value: number
+  reason: string
+  department: string
+  team: string
+  requestedById: string
+  requestedBy: string
+  requestedAt: string
+  status: 'Pending' | 'Approved' | 'Rejected'
+  decidedBy?: string
+  decidedAt?: string
+  note?: string
+}
+
+export interface Price {
+  package: string
+  rate: number
+  area: number
+  base: number
+  packageDiscount: number
+  packageCost: number
+  commissionPercent: number
+  commission: number
+  commissionDiscount: number
+  commissionNet: number
+  total: number
+}
+
+/** One request the super admin can decide, with the price as it stands (without it). */
+export interface PendingDiscount {
+  journeyId: string
+  customer: string
+  stage: string
+  price: Price | null
+  discount: Discount
+}

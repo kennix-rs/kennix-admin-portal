@@ -4,7 +4,7 @@
  * is retried. Only the super admin (Management · Admin, capability `manage_accounts`) gets in.
  */
 import type {
-  Account, AccountEvent, ActivityItem, ArchitectureStats, CustomerSupportStats, LandSourcingStats, ManagerOption, NewAccount, Overview, ProjectManagementStats, RoleInput, SalesStats, SessionUser, TelesalesStats,
+  Account, AccountEvent, ActivityItem, ArchitectureStats, CustomerSupportStats, LandSourcingStats, ManagerOption, NewAccount, Overview, PendingDiscount, ProjectManagementStats, RoleInput, SalesStats, SessionUser, TelesalesStats,
 } from '../types'
 
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000/api/v1'
@@ -121,5 +121,8 @@ export const adminApi = {
   architecture: () => request<ArchitectureStats>('/admin/stats/architecture/'),
   projectManagement: () => request<ProjectManagementStats>('/admin/stats/project-management/'),
   customerSupport: () => request<CustomerSupportStats>('/admin/stats/customer-support/'),
+  discounts: () => request<PendingDiscount[]>('/admin/discounts/'),
+  decideDiscount: (journeyId: string, id: string, approve: boolean, note: string) =>
+    request<PendingDiscount[]>(`/admin/discounts/${journeyId}/${id}/decide/`, json({ approve, note })),
   activity: (department = '') => request<ActivityItem[]>(`/admin/activity/${department ? `?department=${department}` : ''}`),
 }
