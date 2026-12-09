@@ -2,7 +2,7 @@
 
 export interface EnumValue { code: string; label: string }
 
-export type DepartmentCode = 'telesales' | 'land_sourcing' | 'sales' | 'architecture' | 'projects' | 'customer_support' | 'management'
+export type DepartmentCode = 'telesales' | 'land_sourcing' | 'sales' | 'architecture' | 'projects' | 'customer_support' | 'finance' | 'management'
 export type RoleCode = 'executive' | 'senior_executive' | 'team_lead' | 'manager' | 'admin'
 
 export interface Membership {
@@ -123,6 +123,7 @@ export const DEPARTMENTS: { code: DepartmentCode; label: string }[] = [
   { code: 'architecture', label: 'Architecture' },
   { code: 'projects', label: 'Project Management' },
   { code: 'customer_support', label: 'Customer Support' },
+  { code: 'finance', label: 'Finance' },
   { code: 'management', label: 'Management' },
 ]
 

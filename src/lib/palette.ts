@@ -13,6 +13,7 @@ export const DEPARTMENT_COLOR: Record<string, string> = {
   projects: SERIES[4],
   architecture: SERIES[6],
   customer_support: SERIES[5],
+  finance: SERIES[7],
 }
 
 /** Recessive chart chrome. */

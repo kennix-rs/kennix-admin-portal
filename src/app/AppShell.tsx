@@ -1,10 +1,10 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import { Activity, BadgePercent, Briefcase, ChevronDown, Compass, Gauge, HardHat, Headset, LifeBuoy, LogOut, Map, Menu, ShieldCheck, Users, X } from 'lucide-react'
+import { Activity, BadgePercent, Briefcase, ChevronDown, Compass, ExternalLink, Gauge, HardHat, Headset, Landmark, LifeBuoy, LogOut, Map, Menu, ShieldCheck, Users, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { Avatar, Badge, Button } from '../components/ui'
 import { useAuth } from '../contexts/AuthContext'
-import { API_URL } from '../services/api'
+import { API_URL, FINANCE_PORTAL_URL } from '../services/api'
 
 const NAV = [
   { section: 'Dashboards', items: [
@@ -39,6 +39,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <item.icon size={18}/><span>{item.label}</span>
         </NavLink>)}
       </div>)}
+      {/* Payments are confirmed in the Finance portal; the super admin signs in there too (CRM corrections 2). */}
+      <a href={FINANCE_PORTAL_URL} target="_blank" rel="noopener noreferrer"><Landmark size={18}/><span>Finance portal</span><ExternalLink size={13} className="ml-auto opacity-70"/></a>
     </nav>
     <div className="sidebar-help"><ShieldCheck size={18}/><div><strong>Live data</strong><span className="break-all">{API_URL.replace(/^https?:\/\//, '')}</span></div></div>
   </>
