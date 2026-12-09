@@ -4,6 +4,7 @@ import { useAuth } from './contexts/AuthContext'
 import { AccountDetailPage } from './pages/AccountDetailPage'
 import { AccountsPage } from './pages/AccountsPage'
 import { ActivityPage } from './pages/ActivityPage'
+import { DiscountsPage } from './pages/DiscountsPage'
 import { LandSourcingPage } from './pages/LandSourcingPage'
 import { LoginPage } from './pages/LoginPage'
 import { OverviewPage } from './pages/OverviewPage'
@@ -35,6 +36,7 @@ export default function App() {
       <Route path="/accounts" element={<AccountsPage/>}/>
       <Route path="/accounts/:id" element={<AccountDetailPage/>}/>
       <Route path="/activity" element={<ActivityPage/>}/>
+      <Route path="/discounts" element={<DiscountsPage/>}/>
     </Route>
     <Route path="*" element={<Navigate to="/" replace/>}/>
   </Routes>

@@ -5,6 +5,8 @@ import App from '../App'
 import { AuthProvider } from '../contexts/AuthContext'
 import { ToastProvider } from '../contexts/ToastContext'
 import { fakeApi, overview, priya } from './fakeApi'
+import { totalIfApproved } from '../pages/DiscountsPage'
+import type { PendingDiscount } from '../types'
 
 function renderAt(path: string) {
   return render(<MemoryRouter initialEntries={[path]}><AuthProvider><ToastProvider><App/></ToastProvider></AuthProvider></MemoryRouter>)
@@ -139,5 +141,45 @@ describe('Department dashboards', () => {
     expect(await screen.findByText('KEN-TKT-1042 · Neelam Arya')).toBeInTheDocument()
     expect(screen.getByText('Level 2')).toBeInTheDocument()
     expect(screen.getByText('4 / 5')).toBeInTheDocument()
+  })
+})
+
+describe('Discount approvals', () => {
+  const price = { package: 'Standard', rate: 2000, area: 2000, base: 4_000_000, packageDiscount: 0, packageCost: 4_000_000, commissionPercent: 9.2, commission: 368_000, commissionDiscount: 0, commissionNet: 368_000, total: 4_368_000 }
+  const row: PendingDiscount = {
+    journeyId: 'KX-2026-000205', customer: 'Ritu Bansal', stage: 'Under Negotiation', price,
+    discount: { id: 'd1', kind: 'package', type: 'amount', value: 150_000, reason: 'Festive offer', department: 'sales', team: 'Sales', requestedById: 'u-rakesh', requestedBy: 'Rakesh Menon', requestedAt: '2026-12-08T10:00:00Z', status: 'Pending' },
+  }
+
+  it('works out the total the way the backend does', () => {
+    expect(totalIfApproved(price, { kind: 'package', type: 'percent', value: 5 })).toBe(3_800_000 + 349_600)
+    expect(totalIfApproved(price, { kind: 'package', type: 'amount', value: 150_000 })).toBe(3_850_000 + 354_200)
+    expect(totalIfApproved(price, { kind: 'commission', type: 'percent', value: 10 })).toBe(4_000_000 + 331_200)
+    // A commission discount already approved stays applied when a package discount is added.
+    const withCommissionOff = { ...price, packageDiscount: 200_000, packageCost: 3_800_000, commission: 349_600, commissionDiscount: 34_960, commissionNet: 314_640, total: 4_114_640 }
+    expect(totalIfApproved(withCommissionOff, { kind: 'package', type: 'amount', value: 100_000 })).toBe(3_900_000 + 322_920)
+  })
+
+  it('lists the requests and approves one', async () => {
+    let rows = [row]
+    const calls = fakeApi({
+      'GET /admin/discounts/': () => ({ body: rows }),
+      'POST /admin/discounts/KX-2026-000205/d1/decide/': body => {
+        if (!(body as { approve: boolean }).approve) return { status: 400, body: { code: 'reason_required', message: 'Say why the discount is rejected' } }
+        rows = []
+        return { body: rows }
+      },
+    })
+    renderAt('/discounts')
+    expect(await screen.findByText('Ritu Bansal')).toBeInTheDocument()
+    expect(screen.getByText('₹1,50,000 on the package')).toBeInTheDocument()
+    expect(screen.getByText(/Asked by Rakesh Menon \(Sales\)/)).toBeInTheDocument()
+    expect(screen.getByText('₹43,68,000')).toBeInTheDocument()
+    expect(screen.getByText('₹42,04,200')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Reject/ }))
+    expect(await screen.findByText('Say why the discount is rejected')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Approve/ }))
+    expect(await screen.findByText('Nothing to approve')).toBeInTheDocument()
+    expect(calls.filter(call => call.method === 'POST').map(call => call.body)).toEqual([{ approve: false, note: '' }, { approve: true, note: '' }])
   })
 })
