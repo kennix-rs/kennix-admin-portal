@@ -15,18 +15,19 @@ function renderAt(path: string) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('Super admin portal', () => {
-  it('sends a signed-out visitor to sign-in and offers the preview super admin', async () => {
+  it('sends a signed-out visitor to an empty sign-in form with no preview account', async () => {
     fakeApi({}, { signedIn: false })
     renderAt('/accounts')
     expect(await screen.findByRole('heading', { name: 'Super admin sign-in' })).toBeInTheDocument()
-    expect(screen.getByText('Preview super admin')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Vivaan Mehra/ })).toBeInTheDocument()
+    expect(screen.queryByText(/Preview super admin|Vivaan Mehra|Preview@123/)).not.toBeInTheDocument()
+    expect(screen.getByLabelText(/Work email/)).toHaveValue('')
   })
 
   it('signs in and shows the company overview from the API', async () => {
     fakeApi({ 'GET /admin/stats/overview/': () => ({ body: overview }) }, { signedIn: false })
     renderAt('/login')
-    fireEvent.click(await screen.findByRole('button', { name: /Vivaan Mehra/ }))
+    fireEvent.change(await screen.findByLabelText(/Work email/), { target: { value: 'vivaan.mehra@kennix.in' } })
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: 'Preview@123' } })
     fireEvent.click(screen.getByRole('button', { name: /Sign in/ }))
     expect(await screen.findByRole('heading', { name: 'Company overview' })).toBeInTheDocument()
     expect(await screen.findByText('5 of 12')).toBeInTheDocument() // signed in this week

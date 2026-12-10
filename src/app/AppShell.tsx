@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { user } = session
   const title = session.memberships.find(item => item.capabilities.includes('manage_accounts'))?.title ?? 'Super Admin'
   const nav = <>
-    <div className="brand"><div className="brand-mark"><img src="/kennix-mark.png" alt=""/></div><div><strong>KENNIX</strong><span>Super Admin</span></div></div>
+    <div className="brand brand-logo"><img src="/kennix-wordmark.png" alt="KENNIX" className="brand-wordmark"/><span>Super Admin</span></div>
     <nav className="side-nav" aria-label="Primary navigation">
       {NAV.map(group => <div key={group.section} className="flex flex-col gap-1">
         <p className="nav-label">{group.section}</p>
